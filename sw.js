@@ -1,9 +1,9 @@
-const cacheName = "buktinest-v1302";
+const cacheName = "buktinest-v1400";
 const root = self.registration.scope;
 const files = [
-  "index.html?v=1302",
-  "app.js?v=1302",
-  "app.css?v=1302",
+  "index.html?v=1400",
+  "app.js?v=1400",
+  "app.css?v=1400",
   "worker.min.js",
   "pdf649.js","pdfworker649.bin",
   "core.js",
@@ -11,8 +11,8 @@ const files = [
   "manifest.webmanifest",
   "brand.webp",
   "logo.svg",
-  "icon192.png?v=1302",
-  "icon512.png?v=1302",
+  "icon192.png?v=1400",
+  "icon512.png?v=1400",
 ].map((p) => root + p);
 self.addEventListener("install", (event) =>
   event.waitUntil(
@@ -57,4 +57,12 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(
       caches.match(r, { cacheName }).then((hit) => hit || fetch(r)),
     );
+});
+self.addEventListener("notificationclick",event=>{
+  if(event.notification.tag!=="bn-due")return;
+  event.notification.close();
+  event.waitUntil(self.clients.matchAll({type:"window"}).then(tabs=>{
+    const tab=tabs.find(t=>t.url.startsWith(root));
+    return tab?tab.focus():self.clients.openWindow(root);
+  }));
 });
