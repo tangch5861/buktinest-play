@@ -264,6 +264,7 @@
         options.find((o) => o.value === langChoice).textContent + " ▾";
       launcher.setAttribute("aria-label", label + " · " + launcher.textContent);
       nodes.forEach((n, i) => (n.textContent = lines[i]));
+      if(location.hostname==="buktinest.cheehong.cloud")nodes.at(-1).textContent=({en:"Your records stay in this browser. Moving from GitHub Pages? Export from the original address first and restore the file here.",zh:"记录保存在此浏览器。由 GitHub Pages 迁移？请先在原网址导出备份，然后在这里还原。",ms:"Rekod dalam pelayar ini. Berpindah dari GitHub Pages? Eksport di alamat asal dahulu dan pulihkan di sini."})[lang];
     }
     let outsideStart;
     const outside = (e) => {
